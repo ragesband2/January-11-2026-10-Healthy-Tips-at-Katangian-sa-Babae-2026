@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>10 Healthy Tips at Katangian sa Babae 2026</title>
+<style>
+:root{
+  --glow1:#ff00ff;
+  --glow2:#00ffff;
+  --bg:#0b0b0f;
+}
+
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #1a1a2e, #000);
+  color:#fff;
+}
+
+h1{
+  text-align:center;
+  padding:20px;
+  text-shadow:0 0 15px cyan;
+}
+
+table{
+  width:95%;
+  margin:20px auto;
+  border-collapse:collapse;
+  background:rgba(0,0,0,0.6);
+  box-shadow:0 0 30px rgba(0,255,255,.3);
+}
+
+th, td{
+  border:1px solid rgba(255,255,255,.2);
+  padding:15px;
+  vertical-align:middle;
+}
+
+th{
+  background:linear-gradient(90deg,#111,#222);
+}
+
+tr:hover{
+  background:rgba(255,255,255,.05);
+}
+
+.tip-text{
+  cursor:pointer;
+  line-height:1.6;
+}
+
+.tip-text:hover{
+  text-shadow:0 0 10px cyan;
+}
+
+.image-box{
+  width:120px;
+  height:120px;
+  border-radius:12px;
+  background:linear-gradient(45deg,#ff00ff,#00ffff,#ffff00);
+  animation:hueGlow 2s ease-in-out infinite alternate;
+  box-shadow:0 0 20px var(--glow1);
+}
+
+@keyframes hueGlow{
+  0%{
+    filter:hue-rotate(0deg) saturate(1.2);
+    box-shadow:0 0 20px var(--glow1);
+  }
+  100%{
+    filter:hue-rotate(180deg) saturate(2);
+    box-shadow:0 0 35px var(--glow2);
+  }
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  font-size:14px;
+  opacity:.7;
+}
+</style>
+</head>
+<body>
+
+<h1>10 Healthy Tips at Katangian sa Babae — 2026</h1>
+
+<table>
+<tr>
+  <th>#</th>
+  <th>Katangian / Tips (Click para magsalita)</th>
+  <th>Visual</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td class="tip-text">Matuto mangalahati at matuto mambabae kung magiging loyal kayo sakin. Utang na loob jowain ko na mga yun. Basta single safe.</td>
+<td><div class="image-box"></div></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td class="tip-text">Pag kinakausap ko mga tropa kong mga babae walang harang at kawawang isla.</td>
+<td><div class="image-box"></div></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td class="tip-text">Walang adultery, walang bisto, concubinage lahat walang boyfriends para hindi tayo mag-away. Lahat may share at care.</td>
+<td><div class="image-box"></div></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td class="tip-text">Kayo maghabol ako yung taga-ikot ng lahat. Mahal ko kayo. You know your worth.</td>
+<td><div class="image-box"></div></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td class="tip-text">Ang tunay na nagmamahal, natitiwala, konting kibot walang away bati, walang break para di masira friendship at relationship.</td>
+<td><div class="image-box"></div></td>
+</tr>
+
+<tr>
+<td>6</td>
+<td class="tip-text">Walang, inggit, selos, competition, lahat hindi maiiwan sa mga isla.</td>
+<td><div class="image-box"></div></td>
+</tr>
+
+<tr>
+<td>7</td>
+<td class="tip-text">Kapag maraming karelasyon at financial stress lahat may paraan. Manlibre ok pa.</td>
+<td><div class="image-box"></div></td>
+</tr>
+
+<tr>
+<td>8</td>
+<td class="tip-text">Landiin lahat sila sa kama 69 etc.</td>
+<td><div class="image-box"></div></td>
+</tr>
+
+<tr>
+<td>9</td>
+<td class="tip-text">Gumawa ng gc lahat sila imbitado sa building.</td>
+<td><div class="image-box"></div></td>
+</tr>
+
+<tr>
+<td>10</td>
+<td class="tip-text">Kung ang partner ayaw magstick 1 is to 1 damihin natin jowa. Para kapag namatay si ex damihin natin yan. Polygamy law na tayo wag monogamy. Kung gusto mo ma-save yung friendship natin pero once may third party si ex ayoko na sayo F.O. na 1 is to 1.</td>
+<td><div class="image-box"></div></td>
+</tr>
+</table>
+
+<footer>
+Click anumang text para marinig ang AI voice (lalaki / babae, Tagalog)
+</footer>
+
+<script>
+let useMale = true;
+
+function speak(text){
+  const msg = new SpeechSynthesisUtterance(text);
+  msg.lang = "tl-PH";
+
+  const voices = speechSynthesis.getVoices();
+  if(voices.length){
+    const male = voices.find(v => v.lang.includes("tl") && v.name.toLowerCase().includes("male"));
+    const female = voices.find(v => v.lang.includes("tl") && v.name.toLowerCase().includes("female"));
+    msg.voice = useMale ? (male || voices[0]) : (female || voices[0]);
+  }
+
+  useMale = !useMale;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(msg);
+}
+
+document.querySelectorAll(".tip-text").forEach(el=>{
+  el.addEventListener("click",()=>{
+    speak(el.textContent);
+  });
+});
+</script>
+
+</body>
+</html>
